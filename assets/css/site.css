@@ -101,6 +101,27 @@ code, .unit{
 }
 .card .list a:hover{color:var(--blue)}
 .card .list .soon{color:var(--ink2); font-size:13.5px; padding:8px 0; border-top:1px solid var(--line)}
+.card h2 a{color:var(--ink); text-decoration:none}
+.card h2 a:hover{color:var(--blue)}
+.card .meta{font-family:var(--mono); font-size:12px; color:var(--ink2); margin:0 0 8px}
+.card[hidden]{display:none}
+.tag-row{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px}
+.tag{
+  font-family:var(--sans); font-size:13px; line-height:1.4;
+  color:var(--ink2); background:#efe9da; border:1px solid transparent;
+  border-radius:20px; padding:3px 10px; cursor:pointer;
+  text-decoration:none;
+}
+button.tag{font:inherit; font-size:13px}
+.tag:hover{color:var(--ink); text-decoration:none}
+.tag.on{background:var(--blue-soft); color:var(--blue); border-color:#b7d0e8}
+.card .tag-row{margin:10px 0 0}
+.essay .meta{font-size:13px; color:var(--ink2); margin:0 0 8px}
+.essay pre.flow{
+  font-family:var(--mono); font-size:13.5px; line-height:1.55;
+  background:var(--paper2); border:1px solid var(--line);
+  border-radius:12px; padding:14px 16px; overflow-x:auto; margin:0 0 16px;
+}
 .pill{
   font-family:var(--mono); font-size:10.5px; font-weight:400;
   color:var(--ink2); background:#efe9da; padding:2px 8px; border-radius:20px;
@@ -288,6 +309,17 @@ figcaption .n{
   border:1px solid #e4d3a8; border-radius:10px;
   padding:8px 12px; margin:8px 0 0; min-height:2.4em;
 }
+.wheels{display:flex; justify-content:center; gap:16px; padding:10px 0 6px; flex-wrap:wrap;}
+.wheel{
+  width:76px; height:92px;
+  border:2px solid var(--ink); border-radius:12px;
+  background:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.wheel .d{font-family:var(--mono); font-size:32px; line-height:1; color:var(--blue);}
+.wheel .lab{font-size:12px; color:var(--ink2); margin-top:4px;}
+.wheel.on{border-color:var(--blue); background:var(--blue-soft);}
+.wheel.carry{border-color:var(--coral); background:#fbf4ee;}
 
 @media print{
   *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }

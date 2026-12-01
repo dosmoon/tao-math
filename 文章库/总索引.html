@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自然科学文章库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-nav">
+  <div class="inner">
+    <a class="brand" href="../index.html">基础科学 <small>MKS</small></a>
+    <nav>
+      <a href="../index.html">首页</a>
+      <a href="../physics/index.html">物理</a>
+      <a href="../computer/index.html">计算机</a>
+      <a href="../动点函数探究题_生成器.html">数学</a>
+      <a href="总索引.html" aria-current="page">文库</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="crumb"><a href="../index.html">首页</a> / 文库</p>
+  <h1>自然科学文章库</h1>
+  <p class="deck">独立成篇的文章收在这里。每篇文首写日期、分类、状态和标签。点一个标签，只留下带这个标签的篇目。现有 <span id="count">1</span> 篇。</p>
+
+  <div class="tag-row" id="filters">
+    <button type="button" class="tag on" data-filter="">全部</button>
+    <button type="button" class="tag" data-filter="自然数">自然数</button>
+    <button type="button" class="tag" data-filter="素数">素数</button>
+    <button type="button" class="tag" data-filter="半素数">半素数</button>
+    <button type="button" class="tag" data-filter="等量分解">等量分解</button>
+    <button type="button" class="tag" data-filter="覆盖结构">覆盖结构</button>
+    <button type="button" class="tag" data-filter="筛法">筛法</button>
+    <button type="button" class="tag" data-filter="数学认知">数学认知</button>
+  </div>
+
+  <p id="empty" class="deck" hidden>这个标签下还没有文章。</p>
+
+  <article class="card" data-tags="自然数 素数 半素数 等量分解 覆盖结构 筛法 数学认知" data-category="数学与科学">
+    <span class="pill">数学与科学</span>
+    <span class="pill">初步思考</span>
+    <p class="meta">2026-12-01</p>
+    <h2><a href="素数：自然数的自生成覆盖结构.html">素数：自然数的自生成覆盖结构</a></h2>
+    <p>素数既是已有合数覆盖网络的空隙，又是未来合数覆盖网络的新起点。自然数通过极简的生成规则，形成不断扩张而永远无法完成的乘法覆盖结构。</p>
+    <div class="tag-row">
+      <a class="tag" href="总索引.html?tag=自然数">自然数</a>
+      <a class="tag" href="总索引.html?tag=素数">素数</a>
+      <a class="tag" href="总索引.html?tag=半素数">半素数</a>
+      <a class="tag" href="总索引.html?tag=等量分解">等量分解</a>
+      <a class="tag" href="总索引.html?tag=覆盖结构">覆盖结构</a>
+      <a class="tag" href="总索引.html?tag=筛法">筛法</a>
+      <a class="tag" href="总索引.html?tag=数学认知">数学认知</a>
+    </div>
+    <ul class="list">
+      <li><a href="素数：自然数的自生成覆盖结构.html">阅读全文</a></li>
+    </ul>
+  </article>
+</main>
+
+<footer class="site-foot">基础科学 · 自然科学文章库</footer>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll("article.card[data-tags]"));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("#filters [data-filter]"));
+  var empty = document.getElementById("empty");
+  var count = document.getElementById("count");
+
+  function apply(tag) {
+    var n = 0;
+    cards.forEach(function (card) {
+      var tags = card.getAttribute("data-tags").split(/\s+/);
+      var show = !tag || tags.indexOf(tag) !== -1;
+      card.hidden = !show;
+      if (show) n += 1;
+    });
+    buttons.forEach(function (button) {
+      button.classList.toggle("on", (button.getAttribute("data-filter") || "") === tag);
+    });
+    document.querySelectorAll("a.tag").forEach(function (link) {
+      var name = new URL(link.href).searchParams.get("tag") || "";
+      link.classList.toggle("on", name === tag && tag !== "");
+    });
+    empty.hidden = n !== 0;
+    count.textContent = String(n);
+    var url = new URL(location.href);
+    if (tag) url.searchParams.set("tag", tag);
+    else url.searchParams.delete("tag");
+    history.replaceState(null, "", url);
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      apply(button.getAttribute("data-filter") || "");
+    });
+  });
+
+  apply(new URLSearchParams(location.search).get("tag") || "");
+})();
+</script>
+</body>
+</html>
